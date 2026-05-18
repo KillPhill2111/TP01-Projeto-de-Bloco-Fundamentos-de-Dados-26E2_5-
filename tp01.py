@@ -1,7 +1,7 @@
 #0. Lista bases onde ocorreram as modificações
 tarefas_a_fazer=[
-    {'id':0, 'descricacao':"Assistir aulas de Projeto de bloco", 'data_criacao':'17-05-26','concluida':False,'prazo':'19-05-26','urgencia':'urgente'},
-    {'id':1, 'descricacao':"Finalizar tp de Projeto de bloco", 'data_criacao':'17-05-26','concluida':False,'prazo':'19-05-26','urgencia':'urgente'}
+    {'id':0, 'descricao':"Assistir aulas de Projeto de bloco", 'data_criacao':'17-05-26','concluida':False,'prazo':'19-05-26','urgencia':'urgente'},
+    {'id':1, 'descricao':"Finalizar tp de Projeto de bloco", 'data_criacao':'17-05-26','concluida':False,'prazo':'19-05-26','urgencia':'urgente'}
 
 ]
 tarefas_concluidas=[
@@ -11,9 +11,9 @@ tarefas_concluidas=[
 #1.1 Adicionar tarefas:
 
 def adcionarTarefa(descr, data_criacao,prazo, urgencia ):
-    id=len(tarefas_a_fazer) 
+    id=len(tarefas_a_fazer) +len(tarefas_concluidas)
     concluida=False
-    tarefas_a_fazer.append({'id':id,'descricacao':descr, 'data_criacao':data_criacao,'concluida':concluida,'prazo':prazo,'urgencia':urgencia})
+    tarefas_a_fazer.append({'id':id,'descricao':descr, 'data_criacao':data_criacao,'concluida':concluida,'prazo':prazo,'urgencia':urgencia})
     print("*"*15)
     for tarefas in tarefas_a_fazer:
         print(tarefas)
@@ -37,7 +37,7 @@ def apagarTarefa():
         return
     print(f"\n Tarefas na lista {nome_lista}: ")
     for tarefa in lista_escolhida:
-        print(f"\n ID: {tarefa['id']} | {tarefa['descricacao']}")
+        print(f"\n ID: {tarefa['id']} | {tarefa['descricao']}")
     print("-"*35 + "\n")
 
     id_deletar=int(input("Entre com o id da tarefa que vc pretende excluir: "))
@@ -50,7 +50,7 @@ def apagarTarefa():
     if tarefa_encontrada:
         lista_escolhida.remove(tarefa_encontrada)
         print("\n" + "*"*15)
-        print(f"Sucesso! Tarefa '{tarefa_encontrada['descricacao']}' apagada.")
+        print(f"Sucesso! Tarefa '{tarefa_encontrada['descricao']}' apagada.")
         print("*"*15)
     else:
         print("Erro, tarefa não encontrada na lista indicada.")
@@ -59,25 +59,48 @@ def apagarTarefa():
 
 #1.3 Marcar tarefas como cocluida
 def marcarConcluida():
-    for tarefa in tarefas_a_fazer:
-        print("*"*30)
-        print(f'ID: {tarefa['id']}|| Descrição: {tarefa['descricacao']}')
-    idConcluida=int(input("Entre com o id da tarefa concluida: "))
+    if len(tarefas_a_fazer)==0:
+            print("Não há tarefas a serem realizadas")
+            for tarefasRealizadas in tarefas_concluidas:
+                print("===="*10)
+                print(tarefasRealizadas)
+                print("===="*20)
+                break
+    else:
+        print("----Tarefas pendentes")
 
-    
+        for tarefasAfazer in tarefas_a_fazer:
+            print(f" ID: {tarefasAfazer['id']} ||| Decrição: {tarefasAfazer['descricao']}")
+            print("*"*30)
+        idConcluida=int(input("Entre com o id da tarefa que foi concluida: "))
+
+        tarefa_para_mover=None
+
+        for tarefa in tarefas_a_fazer:
+            if tarefa['id']==idConcluida:
+                tarefa_para_mover=tarefa
+                break
+
+        if tarefa_para_mover:
+                tarefa_para_mover['concluida']=True
+                tarefas_a_fazer.remove(tarefa_para_mover)
+                tarefas_concluidas.append(tarefa_para_mover)
+                print(f"\nA tarefa {tarefa_para_mover['descricao']} foi colocada na lista de tarefas concluidas!")
+        else:
+            print("\nErro: tarefa não encontrada na lista de tarefas a fazer")    
 
 
 #2. entrar no loop principal onde o programa irá rodar:
-
-opcaoEntrada=input("""
+menu_texto="""
     Entre com uma opção para as listas: 
     [1-adcionar tarefas na lista a fazer]
     [2- Mostrar as listas de tarefas a serem feitas e já realizadas]
     [3- Marcar alguma tarefa concluida, da lista de tarefas a fazer]
     [4- Remover tarefa de uma das Listas: Tarefas a fazer ou tarefas concluidas]
     [5- Encerrar execução do programa]
-""")
-while opcaoEntrada!=5:
+    ==>Opção: """
+opcaoEntrada=input(menu_texto)
+while True:
     if opcaoEntrada=="1":
         print("Entre com as informações para adionar as tarefas")
         descr=input("Entre com a descrição da tarefa: ")
@@ -86,14 +109,8 @@ while opcaoEntrada!=5:
         urgencia=input("Entre coma urgencia de conclusão: urgente/ não urgente: ")
         adcionarTarefa(descr,data_criacao,prazo,urgencia)
 
-        opcaoEntrada=input("""
-        Entre com uma opção para as listas: 
-        [1-adcionar tarefas na lista a fazer]
-        [2- Mostrar as listas de tarefas a serem feitas e já realizadas]
-        [3- Marcar alguma tarefa concluida, da lista de tarefas a fazer]
-        [4- Remover tarefa de uma das Listas: Tarefas a fazer ou tarefas concluidas]
-        [5- Encerrar execução do programa]
-    """)
+        opcaoEntrada=input(menu_texto)
+
     elif opcaoEntrada=="2":
         print("Tarefas a fazer:")
         for tarefa01 in tarefas_a_fazer:
@@ -105,41 +122,25 @@ while opcaoEntrada!=5:
             print("===="*10)
             print(tarefa02)
             print("===="*20)
-        opcaoEntrada=input("""
-            Entre com uma opção para as listas: 
-            [1-adcionar tarefas na lista a fazer]
-            [2- Mostrar as listas de tarefas a serem feitas e já realizadas]
-            [3- Marcar alguma tarefa concluida, da lista de tarefas a fazer]
-            [4- Remover tarefa de uma das Listas: Tarefas a fazer ou tarefas concluidas]
-            [5- Encerrar execução do programa]
-        """)
-        break
+        opcaoEntrada=input(menu_texto)
+        
     elif opcaoEntrada=="3":
-        print("Em andamento")
-
-
-
+        marcarConcluida()
+        opcaoEntrada=input(menu_texto)
+    
     elif opcaoEntrada=="4":
         apagarTarefa()
         print('---'*15)
         for tarefa in tarefas_a_fazer:
-            print(f"\n ID: {tarefa['id']} | {tarefa['descricacao']}")
-        
-        opcaoEntrada=input("""
-            Entre com uma opção para as listas: 
-            [1-adcionar tarefas na lista a fazer]
-            [2- Mostrar as listas de tarefas a serem feitas e já realizadas]
-            [3- Marscar alguma tarefa concluida, da lista de tarefas a fazer]
-            [4- Remover tarefa de uma das Listas: Tarefas a fazer ou tarefas concluidas]
-            [5- Encerrar execução do programa]
-        """)
-        break
+            print(f"\n ID: {tarefa['id']} | {tarefa['descricao']}")
+        opcaoEntrada=input(menu_texto)
 
-    elif opcaoEntrada=="2":
-        print("Em andamento")
+    elif opcaoEntrada=="5":
+        print("--------ENCERRANDO O PROGRAMA---------")
+        break   
 
 
-    break
+    
 
 
 
