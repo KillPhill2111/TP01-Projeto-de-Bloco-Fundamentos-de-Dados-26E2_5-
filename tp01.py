@@ -7,48 +7,20 @@ tarefas_a_fazer=[
 tarefas_concluidas=[
 
 ]
+# 1- declaração da proincipais funções:
+#1.1 Adicionar tarefas:
 
-opcaoEntrada=input("""
-    Entre com uma opção para as listas: 
-    [1-adcionar tarefas na lista a fazer]
-    [2- Mostrar as listas de tarefas a serem feitas e já realizadas]
-    [3- Marscar alguma tarefa concluida, da lista de tarefas a fazer]
-    [4- Remover tarefa de uma das Listas: Tarefas a fazer ou tarefas concluidas]
-    [5- Encerrar execução do programa]
-""")
-while opcaoEntrada!=5:
-    print("Hello word")
-#     opcaoEntrada=input("""
-#     Entre com uma opção para as listas: 
-#     [1-adcionar tarefas na lista a fazer]
-#     [2- Mostrar as listas de tarefas a serem feitas e já realizadas]
-#     [3- Marscar alguma tarefa concluida, da lista de tarefas a fazer]
-#     [4- Remover tarefa de uma das Listas: Tarefas a fazer ou tarefas concluidas]
-#     [5- Encerrar execução do programa]
-# """)
-    
-    break
+def adcionarTarefa(descr, data_criacao,prazo, urgencia ):
+    id=len(tarefas_a_fazer) 
+    concluida=False
+    tarefas_a_fazer.append({'id':id,'descricacao':descr, 'data_criacao':data_criacao,'concluida':concluida,'prazo':prazo,'urgencia':urgencia})
+    print("*"*15)
+    for tarefas in tarefas_a_fazer:
+        print(tarefas)
+    print("*"*15)
 
 
-# def adcionarTarefa(descr, data_criacao,prazo, urgencia ):
-#     id=len(tarefas_a_fazer) 
-#     concluida=False
-#     tarefas_a_fazer.append({'id':id,'descricacao':descr, 'data_criacao':data_criacao,'concluida':concluida,'prazo':prazo,'urgencia':urgencia})
-#     print("*"*15)
-#     for tarefas in tarefas_a_fazer:
-#         print(tarefas)
-#     print("*"*15)
-# print("Entre com as informações para adionar as tarefas")
-
-# descr=input("Entre com a descrição da tarefa: ")
-# data_criacao=input("entre coma data de criação da tarefa [dd-mm-AA]: ")
-# prazo=input("Entre com a data final de conclusão [dd-mm-AA]: ")
-# urgencia=input("Entre coma urgencia de conclusão: urgente/ não urgente: ")
-
-# adcionarTarefa(descr,data_criacao,prazo,urgencia)
-
-
-
+#1.2 Apagar tarefas:
 def apagarTarefa():
     opcao=input("Apagar tarefa de qual lista ? [A fazer:1; Concluidas:2]")
     if opcao=='1':
@@ -87,3 +59,38 @@ apagarTarefa()
 print('---'*15)
 for tarefa in tarefas_a_fazer:
     print(f"\n ID: {tarefa['id']} | {tarefa['descricacao']}")
+
+
+opcaoEntrada=input("""
+    Entre com uma opção para as listas: 
+    [1-adcionar tarefas na lista a fazer]
+    [2- Mostrar as listas de tarefas a serem feitas e já realizadas]
+    [3- Marscar alguma tarefa concluida, da lista de tarefas a fazer]
+    [4- Remover tarefa de uma das Listas: Tarefas a fazer ou tarefas concluidas]
+    [5- Encerrar execução do programa]
+""")
+while opcaoEntrada!=5:
+    if opcaoEntrada=="1":
+        print("Entre com as informações para adionar as tarefas")
+        descr=input("Entre com a descrição da tarefa: ")
+        data_criacao=input("entre coma data de criação da tarefa [dd-mm-AA]: ")
+        prazo=input("Entre com a data final de conclusão [dd-mm-AA]: ")
+        urgencia=input("Entre coma urgencia de conclusão: urgente/ não urgente: ")
+        adcionarTarefa(descr,data_criacao,prazo,urgencia)
+
+#     opcaoEntrada=input("""
+#     Entre com uma opção para as listas: 
+#     [1-adcionar tarefas na lista a fazer]
+#     [2- Mostrar as listas de tarefas a serem feitas e já realizadas]
+#     [3- Marscar alguma tarefa concluida, da lista de tarefas a fazer]
+#     [4- Remover tarefa de uma das Listas: Tarefas a fazer ou tarefas concluidas]
+#     [5- Encerrar execução do programa]
+# """)
+    break
+
+
+
+
+
+
+
